@@ -3,7 +3,7 @@ import gsap from "gsap";
 // @ts-ignore
 import { Draggable } from "gsap/Draggable";
 
-import { Navbar, Welcome, Dock } from "@components";
+import { Navbar, Welcome, DesktopDock } from "@components";
 import {
   Contact,
   Finder,
@@ -21,7 +21,7 @@ export default function DesktopShell() {
     <div>
       <Navbar />
       <Welcome />
-      <Dock />
+      <DesktopDock />
 
       <Terminal />
       <Safari />

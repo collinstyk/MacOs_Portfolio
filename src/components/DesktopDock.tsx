@@ -6,7 +6,7 @@ import { useGSAP } from "@gsap/react";
 import { DOCK_APPS } from "@constants";
 import useWindowStore, { type WindowKey } from "@store/window";
 
-const Dock = () => {
+const DesktopDock = () => {
   const { windows, openWindow, closeWindow, focusWindow } = useWindowStore();
   const dockRef = useRef<HTMLDivElement>(null);
 
@@ -106,4 +106,4 @@ const Dock = () => {
   );
 };
 
-export default Dock;
+export default DesktopDock;
