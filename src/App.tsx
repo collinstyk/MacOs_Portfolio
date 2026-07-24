@@ -1,38 +1,13 @@
-/* eslint-disable @typescript-eslint/ban-ts-comment */
-import gsap from "gsap";
-// @ts-ignore
-import { Draggable } from "gsap/Draggable";
-
-import { Navbar, Welcome, Dock } from "@components";
-import {
-  Contact,
-  Finder,
-  Image,
-  Resume,
-  Safari,
-  Terminal,
-  Text,
-} from "@windows";
-
-gsap.registerPlugin(Draggable);
+import useMediaQuery from "@hooks/useMediaQuery";
+import DesktopShell from "./DesktopShell";
+import TouchShell from "./TouchShell";
 
 const App = () => {
-  return (
-    <div>
-      <Navbar />
-      <Welcome />
-      <Dock />
+  const isDesktop = useMediaQuery("(min-width: 1024px)");
 
-      <Terminal />
-      <Safari />
-      <Finder />
-      <Resume />
-      <Contact />
+  if (isDesktop === undefined) return null;
 
-      <Text />
-      <Image />
-    </div>
-  );
+  return isDesktop ? <DesktopShell /> : <TouchShell />;
 };
 
 export default App;

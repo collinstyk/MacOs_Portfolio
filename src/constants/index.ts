@@ -27,6 +27,44 @@ const NAV_ICONS = [
   },
 ];
 
+const TOUCH_DOCK_APPS = [
+  {
+    id: "files",
+    name: "Portfolio",
+    icon: "files.png",
+    canOpen: true,
+    showOnMobile: true
+  },
+  {
+    id: "safari",
+    name: "Articles",
+    icon: "safari.png",
+    canOpen: true,
+    showOnMobile: true
+  },
+  {
+    id: "photos",
+    name: "Gallery",
+    icon: "photos.png",
+    canOpen: true,
+    showOnMobile: false
+  },
+  {
+    id: "contact",
+    name: "Get in touch",
+    icon: "contact.png",
+    canOpen: true,
+    showOnMobile: true
+  },
+  {
+    id: "terminal",
+    name: "Skills",
+    icon: "terminal.png",
+    canOpen: true,
+    showOnMobile: false
+  },
+];
+
 const DOCK_APPS = [
   {
     id: "finder",
@@ -63,6 +101,46 @@ const DOCK_APPS = [
     name: "Archive",
     icon: "trash.png",
     canOpen: false,
+  },
+];
+
+
+const GRID_APPS = [
+  {
+    id: "files",
+    name: "Portfolio",
+    icon: "files.png",
+    canOpen: true,
+  },
+  {
+    id: "safari",
+    name: "Articles",
+    icon: "safari.png",
+    canOpen: true,
+  },
+  {
+    id: "photos",
+    name: "Gallery",
+    icon: "photos.png",
+    canOpen: true,
+  },
+  {
+    id: "contact",
+    name: "Get in touch",
+    icon: "contact.png",
+    canOpen: true,
+  },
+  {
+    id: "terminal",
+    name: "Skills",
+    icon: "terminal.png",
+    canOpen: true,
+  },
+  {
+    id: "resume",
+    name: "Resume",
+    icon: "resume.png",
+    canOpen: true,
   },
 ];
 
@@ -165,7 +243,9 @@ const SOCIALS = [
 export {
   NAV_LINKS,
   NAV_ICONS,
+  TOUCH_DOCK_APPS,
   DOCK_APPS,
+  GRID_APPS,
   INITIAL_Z_INDEX,
   WINDOWS_CONFIG,
   TECH_STACKS,

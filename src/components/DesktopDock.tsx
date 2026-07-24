@@ -6,7 +6,7 @@ import { useGSAP } from "@gsap/react";
 import { DOCK_APPS } from "@constants";
 import useWindowStore, { type WindowKey } from "@store/window";
 
-const Dock = () => {
+const DesktopDock = () => {
   const { windows, openWindow, closeWindow, focusWindow } = useWindowStore();
   const dockRef = useRef<HTMLDivElement>(null);
 
@@ -76,7 +76,7 @@ const Dock = () => {
   };
 
   return (
-    <section id="dock">
+    <section id="dock" className="dock">
       <div ref={dockRef} className="dock-container">
         {DOCK_APPS.map(({ id, name, icon, canOpen }) => (
           <div key={id} className="relative flex justify-center">
@@ -106,4 +106,4 @@ const Dock = () => {
   );
 };
 
-export default Dock;
+export default DesktopDock;
