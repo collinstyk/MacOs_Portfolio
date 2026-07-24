@@ -76,7 +76,7 @@ const DesktopDock = () => {
   };
 
   return (
-    <section id="dock">
+    <section id="dock" className="dock">
       <div ref={dockRef} className="dock-container">
         {DOCK_APPS.map(({ id, name, icon, canOpen }) => (
           <div key={id} className="relative flex justify-center">

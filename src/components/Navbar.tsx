@@ -5,7 +5,7 @@ import dayjs from "dayjs";
 const Navbar = () => {
   const { openWindow } = useWindowStore();
   return (
-    <nav>
+    <nav className="navbar">
       <div>
         <img src="/images/logo.svg" alt="logo" />
         <p className="font-bold">Collins' Portfolio</p>
