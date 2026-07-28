@@ -61,6 +61,11 @@ body {
   @apply absolute top-1/2 left-1/2 -translate-y-1/2 -translate-x-1/2;
 }
 
+@keyframes touch-app-open {
+  from { opacity: 0; transform: scale(0.985); }
+  to { opacity: 1; transform: scale(1); }
+}
+
 @layer base {
   main {
     @apply w-dvw h-dvh overflow-hidden;
@@ -149,6 +154,416 @@ body {
       }
     }
   }
+
+  .touch-shell {
+    @apply flex h-dvh w-dvw flex-col overflow-hidden font-georama;
+  }
+
+  .touch-shell > .status-bar {
+    @apply relative z-50 shrink-0;
+    padding-top: max(0.5rem, env(safe-area-inset-top));
+  }
+
+  .touch-home {
+    @apply relative min-h-0 flex-1 overflow-hidden;
+    padding-bottom: calc(6.5rem + env(safe-area-inset-bottom));
+  }
+
+  .touch-app-stage {
+    @apply min-h-0 flex-1 overflow-hidden;
+    animation: touch-app-open 180ms ease-out;
+  }
+
+  .app-screen {
+    @apply flex h-full w-full min-h-0 flex-col overflow-hidden bg-[#f5f5f7] text-[#1d1d1f];
+  }
+
+  .app-screen-header {
+    @apply relative grid min-h-14 shrink-0 grid-cols-[1fr_auto_1fr] items-center border-b border-black/10 bg-white/90 px-2 backdrop-blur-xl;
+  }
+
+  .app-screen-header h1 {
+    @apply col-start-2 text-center text-[17px] font-semibold;
+  }
+
+  .app-screen-back {
+    @apply flex min-h-11 min-w-11 items-center justify-self-start text-[16px] text-[#007aff];
+  }
+
+  .app-screen-trailing {
+    @apply flex min-h-11 min-w-11 items-center justify-end justify-self-end;
+  }
+
+  .header-icon-button {
+    @apply flex min-h-11 min-w-11 items-center justify-center rounded-full text-[#007aff];
+  }
+
+  .header-icon-button svg {
+    @apply size-6;
+  }
+
+  .app-screen-content {
+    @apply min-h-0 flex-1 overflow-y-auto overscroll-contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .app-screen-footer {
+    @apply shrink-0 border-t border-black/10 bg-white/90 backdrop-blur-xl;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .touch-content-width {
+    @apply mx-auto w-full max-w-4xl;
+  }
+
+  .touch-eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.14em] text-[#007aff];
+  }
+
+  .ios-primary-button {
+    @apply min-h-11 rounded-full bg-[#007aff] px-5 font-semibold text-white;
+  }
+
+  .files-content {
+    @apply p-4 sm:p-8;
+  }
+
+  .files-overview {
+    @apply rounded-3xl bg-white p-6 shadow-sm sm:p-10;
+  }
+
+  .files-overview h2, .about-card h2, .store-intro h2 {
+    @apply mt-2 text-3xl font-bold tracking-tight sm:text-4xl;
+  }
+
+  .files-overview > p:not(.touch-eyebrow), .store-intro > p:not(.touch-eyebrow) {
+    @apply mt-3 max-w-xl text-gray-600;
+  }
+
+  .files-overview .ios-primary-button {
+    @apply mt-6;
+  }
+
+  .project-strip {
+    @apply mt-8 grid grid-cols-3 gap-2;
+  }
+
+  .project-strip img {
+    @apply aspect-[4/3] rounded-xl object-cover;
+  }
+
+  .project-grid {
+    @apply grid grid-cols-1 gap-4 sm:grid-cols-2;
+  }
+
+  .project-card {
+    @apply overflow-hidden rounded-2xl bg-white shadow-sm;
+  }
+
+  .project-card > img {
+    @apply aspect-video w-full object-cover;
+  }
+
+  .project-card > div {
+    @apply space-y-2 p-5;
+  }
+
+  .project-card h2 {
+    @apply text-xl font-bold;
+  }
+
+  .project-card p:not(.touch-eyebrow) {
+    @apply text-sm leading-6 text-gray-600;
+  }
+
+  .card-actions {
+    @apply flex flex-wrap gap-2 pt-2;
+  }
+
+  .card-actions a {
+    @apply flex min-h-11 items-center gap-1 rounded-full bg-[#e8f2ff] px-4 text-sm font-semibold text-[#007aff];
+  }
+
+  .about-card {
+    @apply rounded-3xl bg-white p-6 shadow-sm sm:p-10;
+  }
+
+  .about-card > img {
+    @apply mb-5 size-28 rounded-full object-cover;
+  }
+
+  .about-card > p:not(.touch-eyebrow) {
+    @apply mt-4 leading-7 text-gray-600;
+  }
+
+  .files-tabs {
+    @apply flex items-center justify-around px-3 pt-2;
+  }
+
+  .files-tabs button {
+    @apply flex min-h-14 min-w-20 flex-col items-center justify-center gap-0.5 text-xs text-[#7c7c80];
+  }
+
+  .files-tabs button > svg {
+    @apply size-6;
+  }
+
+  .files-tabs button.active {
+    @apply text-[#007aff];
+  }
+
+  .safari-content, .app-store-content {
+    @apply p-4 sm:p-8;
+  }
+
+  .safari-address {
+    @apply mx-auto mb-5 flex min-h-11 max-w-xl items-center gap-2 rounded-xl bg-[#e3e3e8] px-4 text-sm text-gray-600;
+  }
+
+  .safari-address svg {
+    @apply size-4;
+  }
+
+  .article-grid {
+    @apply grid gap-4 sm:grid-cols-2;
+  }
+
+  .article-card {
+    @apply overflow-hidden rounded-2xl bg-white shadow-sm;
+  }
+
+  .article-card > img {
+    @apply aspect-[16/9] w-full object-cover;
+  }
+
+  .article-card > div {
+    @apply p-5;
+  }
+
+  .article-card time {
+    @apply text-xs text-gray-500;
+  }
+
+  .article-card h2 {
+    @apply my-2 text-lg font-semibold leading-snug;
+  }
+
+  .article-card a {
+    @apply flex min-h-11 items-center gap-1 text-sm font-semibold text-[#007aff];
+  }
+
+  .safari-toolbar {
+    @apply flex min-h-12 items-center justify-around px-10 text-[#007aff];
+  }
+
+  .safari-toolbar .muted {
+    @apply text-gray-300;
+  }
+
+  .photos-content {
+    @apply bg-white p-1 sm:p-4;
+  }
+
+  .photos-date {
+    @apply px-2 py-3 text-xl font-bold;
+  }
+
+  .photo-grid {
+    @apply grid grid-cols-3 gap-0.5 sm:grid-cols-4 md:grid-cols-5;
+  }
+
+  .photo-grid button {
+    @apply aspect-square overflow-hidden;
+  }
+
+  .photo-grid img {
+    @apply h-full w-full object-cover transition-transform duration-200 hover:scale-105;
+  }
+
+  .photo-lightbox {
+    @apply absolute inset-0 z-50 flex items-center justify-center bg-black/95 p-4;
+  }
+
+  .photo-lightbox > button {
+    @apply absolute top-3 right-3 flex size-11 items-center justify-center rounded-full bg-white/15 text-white;
+  }
+
+  .photo-lightbox img {
+    @apply max-h-full max-w-full object-contain;
+  }
+
+  .contact-content {
+    @apply p-5 sm:p-10;
+  }
+
+  .contact-inner {
+    @apply mx-auto max-w-xl text-center;
+  }
+
+  .contact-avatar {
+    @apply mx-auto mb-5 size-24 rounded-full object-cover shadow-md;
+  }
+
+  .contact-inner h2 {
+    @apply mt-2 text-3xl font-bold;
+  }
+
+  .contact-inner > p:not(.touch-eyebrow) {
+    @apply mx-auto mt-3 max-w-md leading-7 text-gray-600;
+  }
+
+  .email-card {
+    @apply mx-auto mt-7 flex min-h-14 items-center gap-3 rounded-2xl bg-white p-4 text-left text-sm text-[#007aff] shadow-sm;
+  }
+
+  .email-card small {
+    @apply block text-xs text-gray-500;
+  }
+
+  .social-list {
+    @apply mt-4 space-y-2;
+  }
+
+  .social-list > a {
+    @apply flex min-h-14 items-center gap-3 rounded-2xl bg-white p-3 font-medium shadow-sm;
+  }
+
+  .social-list > a > svg {
+    @apply ml-auto size-5 text-gray-400;
+  }
+
+  .social-icon {
+    @apply flex size-10 items-center justify-center rounded-xl;
+  }
+
+  .social-icon img {
+    @apply size-5;
+  }
+
+  .terminal-screen {
+    @apply bg-[#111315] text-[#e8e8e8];
+  }
+
+  .terminal-screen .app-screen-header {
+    @apply border-white/10 bg-[#1b1d20] text-white;
+  }
+
+  .terminal-panel {
+    @apply mx-auto w-full max-w-3xl p-4 font-roboto text-sm sm:p-8;
+  }
+
+  .terminal-panel > p strong {
+    @apply text-[#30d158];
+  }
+
+  .terminal-panel > ul {
+    @apply my-6 space-y-3 border-y border-dashed border-white/20 py-5;
+  }
+
+  .terminal-panel li {
+    @apply rounded-xl bg-white/5 p-4;
+  }
+
+  .terminal-panel li > div {
+    @apply flex items-center gap-2 text-[#30d158];
+  }
+
+  .terminal-panel li svg {
+    @apply size-4 shrink-0;
+  }
+
+  .terminal-panel li > p {
+    @apply mt-2 break-words leading-6 text-gray-300;
+  }
+
+  .terminal-success {
+    @apply space-y-2 text-sm;
+  }
+
+  .terminal-success p {
+    @apply flex items-start gap-2;
+  }
+
+  .terminal-success p:first-child {
+    @apply text-[#30d158];
+  }
+
+  .terminal-success svg {
+    @apply mt-0.5 size-4 shrink-0;
+  }
+
+  .resume-content {
+    @apply bg-[#d1d1d6] p-3;
+  }
+
+  .resume-content .react-pdf__Document {
+    @apply mx-auto flex flex-col items-center gap-3;
+  }
+
+  .resume-content .react-pdf__Page {
+    @apply overflow-hidden rounded-sm shadow-lg;
+  }
+
+  .resume-state {
+    @apply mx-auto flex min-h-64 max-w-md flex-col items-center justify-center gap-3 p-6 text-center text-gray-600;
+  }
+
+  .store-intro {
+    @apply mb-6 rounded-3xl bg-gradient-to-br from-blue-600 to-indigo-700 p-6 text-white sm:p-9;
+  }
+
+  .store-intro .touch-eyebrow, .store-intro > p:not(.touch-eyebrow) {
+    @apply text-blue-100;
+  }
+
+  .store-grid {
+    @apply grid gap-4 sm:grid-cols-2;
+  }
+
+  .store-card {
+    @apply flex gap-4 rounded-2xl bg-white p-4 shadow-sm;
+  }
+
+  .store-card > img {
+    @apply size-20 shrink-0 rounded-2xl object-cover;
+  }
+
+  .store-card h3 {
+    @apply text-lg font-semibold;
+  }
+
+  .store-card > div > p:not(.touch-eyebrow) {
+    @apply mt-1 text-sm leading-5 text-gray-600;
+  }
+
+  .store-card a {
+    @apply mt-3 inline-flex min-h-9 items-center rounded-full bg-[#e8f2ff] px-4 text-xs font-bold text-[#007aff];
+  }
+
+  @media (max-height: 700px) {
+    .home-screen_widgets .home-screen_widget {
+      @apply mt-5 py-4;
+    }
+
+    .app-grid {
+      @apply mt-5;
+    }
+
+    .app-grid div.app-grid_container {
+      @apply gap-1;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .touch-app-stage {
+      animation: none;
+    }
+
+    .photo-grid img {
+      transition: none;
+    }
+  }
+
 
   #welcome {
     @apply abs-center text-gray-200 select-none col-center;
