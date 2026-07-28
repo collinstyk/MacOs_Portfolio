@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/ban-ts-comment */
 import { INITIAL_Z_INDEX, WINDOWS_CONFIG } from "@constants";
 import { create } from "zustand";
 import { immer } from "zustand/middleware/immer";

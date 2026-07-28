@@ -6,6 +6,5 @@
   ],
   "compilerOptions": {
     "paths": { "@*": ["./src/*"] }
-  },
-  "include": ["src"]
+  }
 }

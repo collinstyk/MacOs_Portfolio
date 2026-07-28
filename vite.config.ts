@@ -23,6 +23,7 @@ export default defineConfig({
         dirname(fileURLToPath(import.meta.url)),
         "src/windows",
       ),
+      "@appScreens": resolve(dirname(fileURLToPath(import.meta.url)), "src/appScreens"),
       "@lib": resolve(dirname(fileURLToPath(import.meta.url)), "src/lib"),
     },
   },

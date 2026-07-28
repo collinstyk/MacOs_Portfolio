@@ -7,7 +7,6 @@ import StatusBar from "./StatusBar";
 import HomeScreenWidgets from "./HomeScreenWidgets";
 import AppGrid from "./AppGrid";
 import TouchDock from "./TouchDock";
-import AppScreen from "./AppScreen";
 
 export {
   // Desktop Components
@@ -21,5 +20,4 @@ export {
   HomeScreenWidgets,
   AppGrid,
   TouchDock,
-  AppScreen,
 };

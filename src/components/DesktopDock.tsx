@@ -7,7 +7,7 @@ import { DOCK_APPS } from "@constants";
 import useWindowStore, { type WindowKey } from "@store/window";
 
 const DesktopDock = () => {
-  const { windows, openWindow, closeWindow, focusWindow } = useWindowStore();
+  const { windows, openWindow, closeWindow } = useWindowStore();
   const dockRef = useRef<HTMLDivElement>(null);
 
   useGSAP(() => {

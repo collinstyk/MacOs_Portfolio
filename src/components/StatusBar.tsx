@@ -1,6 +1,4 @@
 import dayjs from "dayjs";
-import { Battery, Signal, Wifi } from "lucide-react";
-import React from "react";
 
 const STATUSBAR_ICONS = [
   {
