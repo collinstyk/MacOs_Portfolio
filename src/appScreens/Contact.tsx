@@ -9,7 +9,7 @@ export default function Contact() {
         <AppScreen.Header title="Get in Touch" />
         <AppScreen.Content className="contact-content">
           <div className="contact-inner">
-            <img className="contact-avatar" src="/images/adrian.jpg" alt="Collins" />
+            <img className="contact-avatar" src="/images/collins.jpeg" alt="Collins" />
             <p className="touch-eyebrow">Available for thoughtful projects</p>
             <h2>Let’s Connect</h2>
             <p>Have an idea, a challenge to solve, a bug to fix, or just want to talk tech? I’m all ears.</p>
